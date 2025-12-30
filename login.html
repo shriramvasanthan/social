@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialM</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+background:radial-gradient(circle at top,#1f2a55,#0b1020 60%);
+color:#f1f5ff;
+min-height:100vh
+}
+
+nav{
+position:sticky;top:0;
+background:#0b1020;
+padding:14px 16px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #1f2a55;
+backdrop-filter:blur(10px);
+}
+nav h1{font-size:22px}
+nav span{font-size:20px}
+
+.container{
+max-width:430px;
+margin:auto;
+padding-bottom:80px
+}
+
+.stories{
+display:flex;
+gap:14px;
+padding:14px;
+overflow-x:auto;
+border-bottom:1px solid #1f2a55
+}
+.story{
+min-width:68px;
+height:68px;
+border-radius:50%;
+background:linear-gradient(45deg,#22d3ee,#6366f1,#a855f7);
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 0 0 2px #0b1020,0 0 12px rgba(99,102,241,.6);
+transition:.3s;
+}
+.story img{
+width:60px;
+height:60px;
+border-radius:50%;
+border:2px solid #000
+}
+
+.post{
+margin-bottom:26px;
+background:rgba(255,255,255,0.06);
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,.35);
+transition:.3s
+}
+.post-header{
+display:flex;
+align-items:center;
+gap:10px;
+padding:10px;
+background:linear-gradient(90deg,rgba(255,255,255,.03),transparent);
+}
+.avatar{
+width:38px;
+height:38px;
+border-radius:50%;
+background:linear-gradient(135deg,#22d3ee,#6366f1,#a855f7);
+box-shadow:0 0 12px rgba(168,85,247,.7)
+}
+.post img{
+width:100%;
+height:auto;
+display:block
+}
+.actions{
+display:flex;
+justify-content:space-between;
+padding:10px 12px;
+font-size:22px;
+border-top:1px solid rgba(255,255,255,.06);
+}
+.actions span{cursor:pointer}
+.likes{
+font-size:13px;
+padding:0 12px 12px;
+color:#ccc
+}
+
+.reels{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:2px;
+margin-top:10px
+}
+.reel{
+aspect-ratio:9/16;
+border-radius:12px;
+background:linear-gradient(180deg,#6366f1,#0b1020);
+display:flex;
+align-items:flex-end;
+justify-content:flex-end;
+padding:8px;
+font-size:12px;
+box-shadow:0 8px 18px rgba(0,0,0,.4)
+}
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#0b1020;
+display:flex;
+justify-content:space-around;
+padding:12px 0;
+border-top:1px solid #222;
+font-size:20px;
+backdrop-filter:blur(10px);
+box-shadow:0 -6px 20px rgba(0,0,0,.5);
+}
+.story:hover{transform:scale(1.05)}
+.post:hover{outline:1px solid #222}
+.actions span:hover{
+opacity:.7;
+transform:scale(1.15)
+}
+
+.verified{
+color:#22d3ee;
+font-size:12px;
+margin-left:4px
+}
+
+.caption-toggle{display:none}
+.caption{
+font-size:13px;
+color:#ccc;
+padding:0 12px 12px;
+max-height:22px;
+overflow:hidden
+}
+.caption-toggle:checked + .caption{
+max-height:100px
+}
+.more{
+color:#a855f7;
+cursor:pointer
+}
+</style>
+</head>
+<body>
+
+<nav>
+<h1>SocialM</h1>
+<span>✉️</span>
+</nav>
+
+<div class="container">
+
+<div class="stories">
+<div class="story"><img src="https://picsum.photos/60?1"></div>
+<div class="story"><img src="https://picsum.photos/60?2"></div>
+<div class="story"><img src="https://picsum.photos/60?3"></div>
+<div class="story"><img src="https://picsum.photos/60?4"></div>
+</div>
+
+<div class="post">
+<div class="post-header">
+<div class="avatar"></div>
+<b>rahul <span class="verified">✔</span></b>
+</div>
+<img src="https://picsum.photos/430/500?5">
+<div class="actions">
+<div>❤️ 💬 📤</div>
+<div>🔖</div>
+</div>
+<div class="likes">1,248 likes</div>
+<input type="checkbox" id="cap1" class="caption-toggle">
+<div class="caption">
+Building something cool 🚀 loving the process
+<label for="cap1" class="more"> more</label>
+</div>
+</div>
+
+<div class="post">
+<div class="post-header">
+<div class="avatar"></div>
+<b>anita <span class="verified">✔</span></b>
+</div>
+<img src="https://picsum.photos/430/500?6">
+<div class="actions">
+<div>❤️ 💬 📤</div>
+<div>🔖</div>
+</div>
+<div class="likes">986 likes</div>
+<input type="checkbox" id="cap2" class="caption-toggle">
+<div class="caption">
+Late night creativity 🌙 design + code
+<label for="cap2" class="more"> more</label>
+</div>
+</div>
+
+<h4 style="padding:10px">Reels</h4>
+<div class="reels">
+<div class="reel">🎬</div>
+<div class="reel">🎬</div>
+<div class="reel">🎬</div>
+<div class="reel">🎬</div>
+<div class="reel">🎬</div>
+<div class="reel">🎬</div>
+</div>
+
+</div>
+
+<div class="bottom-nav">
+<span>🏠</span>
+<span>🔍</span>
+<span>➕</span>
+<span>🎬</span>
+<a href="./profile.html"><span>👤</span></a>
+</div>
+
+</body>
+</html>

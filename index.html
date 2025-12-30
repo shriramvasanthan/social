@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialM</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0f1220;color:#eaeaf0}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 40px;background:#15182e}
+nav h1{color:#7c7cff;font-size:22px}
+nav input{padding:8px 14px;border-radius:20px;border:none;width:220px;background:#1f2347;color:#fff}
+.container{display:grid;grid-template-columns:220px 1fr 260px;gap:25px;padding:30px}
+.sidebar,.rightbar,.post,.create{background:#1a1e36;border-radius:14px;padding:20px}
+.sidebar a{display:block;margin-bottom:14px;color:#b4b7d1;text-decoration:none;font-size:14px}
+.feed{display:flex;flex-direction:column;gap:25px}
+.stories{display:flex;gap:15px}
+.story{width:90px;height:140px;background:#7c7cff;border-radius:14px;color:#fff;display:flex;align-items:end;padding:10px;font-size:12px}
+.post h4{font-size:14px;margin-bottom:6px}
+.post p{font-size:14px;color:#cfd2ff;margin-bottom:12px}
+.actions{display:flex;gap:20px;font-size:13px;color:#b4b7d1}
+.create textarea{width:100%;height:70px;border:none;border-radius:10px;padding:12px;background:#0f1220;color:#fff;resize:none}
+.create button{margin-top:10px;padding:10px 18px;border:none;border-radius:8px;background:#7c7cff;color:#fff;cursor:pointer}
+.trend{margin-bottom:15px;font-size:14px;color:#b4b7d1}
+@media(max-width:1000px){
+.container{grid-template-columns:1fr}
+.sidebar,.rightbar{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<h1>SocialM</h1>
+<input placeholder="Search">
+</nav>
+
+<div class="container">
+
+<div class="sidebar">
+<a>Home</a>
+<a href="profile.html">Profile</a>
+<a href="login.html">Login</a>
+</div>
+
+<div class="feed">
+
+<div class="create">
+<textarea id="postText" placeholder="What’s happening?"></textarea>
+<button onclick="addPost()">Post</button>
+</div>
+
+<div class="stories">
+<div class="story">Your Story</div>
+<div class="story">Alex</div>
+<div class="story">Maya</div>
+<div class="story">John</div>
+</div>
+
+<div id="posts">
+<div class="post">
+<h4>Rahul • 2h ago</h4>
+<p>Welcome to SocialM — a new way to connect 🌙</p>
+<div class="actions">
+<span>❤️ Like</span><span>💬 Comment</span><span>🔁 Share</span>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="rightbar">
+<div class="trend"><b>#Trending</b></div>
+<div class="trend">#Tech</div>
+<div class="trend">#Design</div>
+<div class="trend">#Startups</div>
+</div>
+
+</div>
+
+<script>
+function addPost(){
+const text=document.getElementById('postText').value;
+if(!text)return;
+const post=document.createElement('div');
+post.className='post';
+post.innerHTML=`<h4>You • now</h4><p>${text}</p><div class="actions"><span>❤️ Like</span><span>💬 Comment</span><span>🔁 Share</span></div>`;
+document.getElementById('posts').prepend(post);
+document.getElementById('postText').value='';
+}
+</script>
+
+</body>
+</html>
